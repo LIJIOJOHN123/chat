@@ -19,7 +19,10 @@
     "express-fileupload": "^1.5.2",
     "express-mongo-sanitize": "^2.2.0",
     "helmet": "^8.1.0",
-    "morgan": "^1.10.1"
+    "http-errors": "^2.0.0",
+    "morgan": "^1.10.1",
+    "winston": "^3.17.0",
+    "winston-daily-rotate-file": "^5.0.0"
   },
   "devDependencies": {
     "cross-env": "^10.0.0",

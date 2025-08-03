@@ -10,6 +10,8 @@ import cors from "cors";
 import logger from "./configs/logger.js";
 import createHttpError from "http-errors";
 import router from "./routes/index.js"
+import mongoose from "mongoose";
+
 
 // Load environment variables
 env.config();
@@ -31,6 +33,14 @@ app.use("/api/v1",router)
 app.use(fileupload({ useTempFiles: true }));
 // app.use(mongoSanitize());
 // Test routes
+mongoose.connect(process.env.DB,{
+    useNewUrlParser:true,
+    useUnifiedTopology:true
+}).then(()=>{
+    console.log("mongodb connected successfully")
+}).catch(error=>{
+    console.log(error)
+})
 app.get("/status", (req, res) => {
     res.send("Hello I am Lijo and a healthy person");
 });

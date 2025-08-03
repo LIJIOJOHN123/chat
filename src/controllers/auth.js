@@ -1,6 +1,13 @@
+import { createUser } from "../../service/auth.js"
+import User from "../models/User.js"
+
+
+
 export const register = async(req,res)=>{
     try {
-        res.send("I am Lijo")
+        const {name, email, picture,status,password}= req.body
+        const user = await createUser({name, email, picture,status,password})
+        res.send(user)
     } catch (error) {
         res.status(500).send(error)
     }
